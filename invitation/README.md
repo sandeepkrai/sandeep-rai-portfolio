@@ -1,6 +1,6 @@
 # SHIVOHAM
 
-A cinematic, configurable wedding invitation at `/invitation/`. The portfolio at `/` and the existing `/wifey/` page remain separate lazy-loaded entries. This redesign is not automatically published by local development.
+A cinematic, configurable wedding invitation at `/invitation/`. The portfolio at `/` and the `/wifey/` page remain separate lazy-loaded entries. Local development does not publish changes.
 
 ## Setup
 
@@ -41,9 +41,11 @@ Update the generic title/description in `invitation/index.html` if you want pers
 
 ## RSVP Backend Contract
 
-By default RSVP is **preview-only**. It validates fields but never stores them or claims they were saved. To connect a real service, set `VITE_RSVP_ENDPOINT` in `.env.local` (or hosting environment) to a same-origin path such as `/api/rsvp` or an HTTPS endpoint. Restart Vite/rebuild after changing it. This value is public; never put a service-role key, database password, or private token in a `VITE_` variable.
+Without an explicit endpoint, RSVP uses FormSubmit if `rsvpEmail` is set in the wedding config. When neither is configured, RSVP is **preview-only**: it validates fields but does not send or save them. For local submission testing, use a test endpoint or intercept the request to avoid emailing the hosts.
 
-The form sends:
+Set `VITE_RSVP_ENDPOINT` in `.env.local` (or the hosting environment) to override FormSubmit with a same-origin path such as `/api/rsvp` or an HTTPS endpoint. Restart Vite/rebuild after changing it. This value is public; never put a service-role key, database password, or private token in a `VITE_` variable.
+
+The form sends the following to a custom backend:
 
 ```http
 POST /api/rsvp
@@ -80,11 +82,11 @@ For a Vercel deployment:
 
 1. Import this repository; use the Vite framework preset and Node 22.
 2. Install with `npm ci`, build with `npm run build`, and serve `dist`.
-3. Set `VITE_RSVP_ENDPOINT` only when a backend exists, then rebuild.
+3. Set `VITE_RSVP_ENDPOINT` only when you want to use a custom backend instead of FormSubmit, then rebuild.
 4. Open `/invitation/` directly. The site is a multi-page build; keep `dist/invitation/index.html` and `dist/wifey/index.html`. Do not rewrite all paths to the root portfolio HTML.
-5. If deploying only the invitation to a standalone domain root, deliberately change the Vite entry/router base and verify asset paths first; the current configuration intentionally preserves the portfolio at `/`.
+5. If serving the invitation directly from a standalone domain root, update the client entry point and verify asset paths.
 
-For any static host, enable HTTPS, serve the generated assets with their content hashes, avoid long-lived caching on HTML, and check the invitation's direct route after deployment. An RSVP endpoint requires a separately configured backend or serverless function.
+For any static host, enable HTTPS, serve the generated assets with their content hashes, avoid long-lived caching on HTML, and check the invitation's direct route after deployment. A custom RSVP endpoint requires a separately configured backend or serverless function.
 
 ## Verification
 

@@ -4,16 +4,39 @@ An immersive, responsive engineering portfolio built with React and Vite.
 
 ## SHIVOHAM Wedding Invitation
 
-The cinematic TypeScript invitation lives at `/invitation/`. See [its setup and content guide](invitation/README.md) for configuration, RSVP backend integration, audio/assets, accessibility, and static deployment instructions. Use Node 22 LTS and run `npm run typecheck`, `npm run test:invitation`, `npm run lint`, and `npm run build` before publishing.
+The cinematic TypeScript invitation lives at `/invitation/`. See [its setup and content guide](invitation/README.md) for configuration, RSVP backend integration, audio/assets, accessibility, and static deployment instructions.
+
+## UPSI Prep
+
+Open `/upsi/` for the independent UP Police Sub-Inspector (Civil Police) study desk. The 12-week plan starts on first visit and uses Indian calendar days. Topic bookmarks, personal flashcards, task checks, missed questions and mock results are saved in this browser only. Daily questions and drills use original practice material. The full mock tracker requires a separate 160-question paper.
+
+Edit [lessons and references](src/upsi/curriculum.ts) and append [practice questions](src/upsi/questions.ts) to expand the library. When a new notice appears, check the [UPPRPB notice board](https://uppbpb.gov.in/Home/Notice) and update the exam guide, dates, syllabus, score calculations and physical standards together.
 
 ## Local development
 
+Use Node.js 22 LTS (22.13 or newer) and npm. Install from the committed lockfile:
+
 ```powershell
-npm install
+npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite.
+In Windows PowerShell, if `npm.ps1` is blocked by the execution policy, use `npm.cmd` in place of `npm`.
+
+Open the local URL printed by Vite. The portfolio is at `/`, with separate pages at `/wifey/`, `/invitation/` and `/upsi/`.
+
+No environment variables are required to start. The current RSVP configuration uses FormSubmit by default, so don't submit the form from localhost unless you've configured a test endpoint in `.env.local`. See the [RSVP setup guide](invitation/README.md#rsvp-backend-contract).
+
+## Local checks
+
+```powershell
+npm run test:invitation
+npm run test:upsi
+npm run lint
+npm run build
+```
+
+The build runs the TypeScript check. To run it on its own, use `npm run typecheck`.
 
 ## Production build
 

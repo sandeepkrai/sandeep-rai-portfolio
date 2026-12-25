@@ -12,5 +12,5 @@
     "allowSyntheticDefaultImports": true,
     "types": ["vite/client", "node"]
   },
-  "include": ["src/invitation", "src/config"]
+  "include": ["src/invitation", "src/config", "src/upsi"]
 }

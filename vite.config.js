@@ -9,6 +9,7 @@ export default defineConfig({
         portfolio: 'index.html',
         wifey: 'wifey/index.html',
         invitation: 'invitation/index.html',
+        upsi: 'upsi/index.html',
       },
     },
   },
